@@ -1,0 +1,22 @@
+# Python / virtual environments
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node / frontend artifacts
+node_modules/
+warehouse-openenv/frontend/node_modules/
+
+# Empty scratch folders
+New folder/
+New folder (2)/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

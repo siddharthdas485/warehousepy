@@ -1,0 +1,76 @@
+# Experimental Configuration for WarehousePy Research Benchmark
+
+seed: 42
+
+environment:
+  width: 10
+  height: 10
+  n_packages: 5
+  n_delivery_zones: 1
+  obstacle_density: 0.15
+  max_steps: 200
+  ensure_solvable: true
+
+rewards:
+  step_penalty: -0.10
+  wait_penalty: -0.15
+  wall_collision_penalty: -2.0
+  robot_collision_penalty: -3.0
+  pickup_reward: 6.0
+  delivery_reward: 18.0
+  completion_bonus: 10.0
+  shaping_scale: 0.40
+
+qlearning:
+  alpha: 0.05
+  gamma: 0.90
+  epsilon_start: 1.0
+  epsilon_min: 0.05
+  epsilon_decay: 0.993
+  training_episodes: 500
+  eval_interval: 25
+  eval_episodes: 10
+
+experiments:
+  single_robot:
+    agents: ["random", "greedy", "qlearning"]
+    n_episodes: 30
+    grid_width: 10
+    grid_height: 10
+    n_packages: 5
+    obstacle_density: 0.15
+    max_steps: 200
+
+  multi_robot:
+    agents: ["random", "greedy", "qlearning"]
+    robot_counts: [1, 2, 3, 4]
+    n_episodes: 25
+    grid_width: 12
+    grid_height: 12
+    n_packages: 8
+    obstacle_density: 0.15
+    max_steps: 200
+    include_wait_action: true
+
+  obstacle_density:
+    agents: ["random", "greedy", "qlearning"]
+    densities: [0.0, 0.05, 0.10, 0.15, 0.20, 0.25, 0.30]
+    n_episodes: 25
+    grid_width: 10
+    grid_height: 10
+    n_packages: 5
+    max_steps: 200
+
+  training_analysis:
+    n_seeds: 5
+    training_episodes: 400
+    eval_interval: 20
+    eval_episodes: 10
+    learning_rates: [0.05, 0.15, 0.30]
+    gammas: [0.85, 0.95, 0.99]
+    sensitivity_episodes: 250
+
+paths:
+  raw_dir: "results/raw"
+  processed_dir: "results/processed"
+  figures_dir: "results/figures"
